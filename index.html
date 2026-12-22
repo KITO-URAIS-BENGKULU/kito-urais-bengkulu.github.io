@@ -1322,11 +1322,9 @@ tg.onclick=()=>setT(root.dataset.theme==='dark'?'light':'dark');
  const SUARA='wanita';
 
  /* Tempo naik sedikit dari sebelumnya (0.92-0.95 menjadi 0.98-1.0), nada dibuat lebih ceria */
- const BAGIAN=[
-  {t:"Selamat datang!",                                                            rate:0.98, naik:0.12, jeda:220},
-  {t:"Kami berkomitmen untuk memberikan layanan yang tepat, cepat, dan akurat.",    rate:1.0,  naik:0.08, jeda:0}
+  const BAGIAN=[
+  {t:"Assalamualaikum, selamat datang di Kito Urais.", rate:1.02, naik:0.1, jeda:0}
  ];
-
  let selesai=false;
  function masuk(){
   if(selesai)return;selesai=true;
@@ -1386,7 +1384,7 @@ tg.onclick=()=>setT(root.dataset.theme==='dark'?'light':'dark');
    if(v){u.voice=v;u.lang=v.lang}else{u.lang='id-ID'}
    u.rate=b.rate;
    u.pitch=Math.min(2,dasar+b.naik);
-   u.volume=1;
+      u.volume=0.9;
    u.onend=()=>setTimeout(()=>ucap(i+1),b.jeda);
    u.onerror=()=>setTimeout(()=>ucap(i+1),b.jeda);
    speechSynthesis.speak(u);
